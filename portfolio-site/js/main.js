@@ -1,22 +1,6 @@
 // ---- Vanilla JavaScript ----
 document.querySelectorAll('.year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-// Profile photo: click to preview a photo from your computer (stays in the browser, not uploaded)
-var photo = document.getElementById('photo');
-if (photo) {
-  var input = document.getElementById('photoInput');
-  photo.addEventListener('click', function () { input.click(); });
-  input.addEventListener('change', function () {
-    var f = input.files[0]; if (!f) return;
-    var reader = new FileReader();
-    reader.onload = function (e) {
-      var img = photo.querySelector('img') || document.createElement('img');
-      img.src = e.target.result; img.alt = 'Ramya profile photo'; photo.appendChild(img);
-    };
-    reader.readAsDataURL(f);
-  });
-}
-
 // ---- jQuery ----
 $(function () {
   // Mobile menu
